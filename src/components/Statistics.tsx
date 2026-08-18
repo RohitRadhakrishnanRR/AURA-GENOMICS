@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { TrendingUp, Award, Clock, DollarSign, Shield, Activity, BarChart3 } from 'lucide-react';
+import { TrendingUp, BarChart3 } from 'lucide-react';
 
 export const Statistics: React.FC = () => {
   const [activeDomain, setActiveDomain] = useState<'oncology' | 'rare' | 'vaccines'>('oncology');

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FileText, Download, ExternalLink, BookOpen, Sparkles, Check, Copy, X } from 'lucide-react';
+import { FileText, Download, BookOpen, Check, Copy, X } from 'lucide-react';
 
 export interface ResearchPaper {
   id: string;

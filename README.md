@@ -1,64 +1,66 @@
 # Aura Genomics — Synthetic Biology & Molecular Intelligence Platform
 
-A high-performance, animation-driven biotechnology landing page engineered with React, TypeScript, Tailwind CSS, Framer Motion, and custom HTML5 Canvas 3D particle rendering engines.
+A high-performance, Three.js WebGL-powered biotechnology landing page and molecular simulation suite built with React 18, TypeScript, Three.js, Tailwind CSS, Framer Motion, and Vite.
 
 ---
 
 ## Overview and Platform Capabilities
 
-Aura Genomics is a computational biology platform designed for in-silico genomic sequencing, CRISPR target editing, and de-novo protein structure synthesis. The landing page demonstrates production-grade frontend architecture, responsive layout design, and real-time interactive scientific visualizations.
+Aura Genomics is an enterprise computational biology platform engineered for in-silico genomic sequencing, CRISPR guide editing, and de-novo protein structure synthesis. The application features interactive 3D WebGL rendering, real-time molecular conformation controls, and scientific telemetry dashboards.
 
 ### Core Interactive Features:
 
-1. **Interactive 3D DNA Canvas Engine**:
-   - Real-time $Z$-sorted 3D depth calculations for double-helix base pairs and hydrogen bond rungs.
-   - B-DNA conformation modeling with distinct major and minor groove structural geometry.
-   - Interactive mouse rotation and tilt inertia.
-   - Nucleotide base-pair color coding (Adenine-Thymine & Cytosine-Guanine).
+1. **Three.js WebGL 3D DNA Helix Engine**:
+   - Real-time 3D rendered B-DNA double-helix structure with PBR metallic shading and emissive bioluminescence.
+   - Nucleotide base-pair color palettes (Bioluminescent Cyan/Azure, Emerald/Teal, Violet/Fuchsia, Solar Amber).
+   - Mouse-driven 3D tilt and smooth rotational dampening.
 
-2. **Real-Time DNA Control Sandbox Modal**:
-   - Interactive modal interface allowing users to adjust Helix Twist, Particle Density, Energy Levels, and Bioluminescent Color Themes in real-time.
+2. **Genomic Conformation Studio**:
+   - Interactive control studio allowing real-time adjustment of Helical Pitch Ratio, Base Pair Density, Energetic Field Pulse, and Bioluminescent Spectrum.
+   - **Multiple 3D Representation Modes**:
+     - **Volumetric PBR**: Solid 3D nucleotide spheres and volumetric cylinder rungs.
+     - **Surface Hologram**: High-contrast glowing neon cyan wireframe grid.
+     - **Atomic Array**: 3D atomic point-cloud representation.
 
-3. **3D Holographic Technology Module Showcase Deck**:
-   - Interactive 3D depth card deck (01 to 05) showcasing tissue clearing, bio-distribution, single-cell multi-omics, spatial tissue architecture, and lipid nanoparticle (LNP) delivery with 3D rotation curves and next/prev navigation.
+3. **Interactive 3D Molecule & Protein Structure Inspector**:
+   - Reusable Three.js 3D Molecular Viewer supporting **Ball & Stick**, **Spacefill**, and **Ribbon Wireframe Mesh** modes.
+   - Preset molecular structures: **CRISPR-Cas9 Endonuclease** and **Synthetic tRNA Synthetase**.
 
-4. **Radial Scientific Domain Matrix**:
-   - Interactive node diagram connecting core algorithms to Agrigenomics, Microbiology, Immuno-Oncology, Polygenic Risk Modeling, and Single-Cell Transcriptomics.
+4. **Radial Research Matrix**:
+   - Modern domain selection matrix connecting computational core algorithms to **Agrigenomics**, **Microbiology**, **Immuno-Oncology**, **Complex Polygenic Diseases**, and **Single-Cell Transcriptomics** with live 3D domain model previews.
 
-5. **In-Silico Molecular Pipeline Inspector**:
-   - 4-stage genomic pipeline stepper with real-time telemetry HUD displaying target gene matrices, binding affinities, and docking speeds.
+5. **In-Silico Molecular Pipeline**:
+   - 4-stage genomic discovery pipeline stepper featuring interactive 3D molecular structure viewports and real-time telemetry HUDs.
 
-6. **Peer-Reviewed Scientific Literature Section**:
-   - Whitepaper publication cards with modal dialogs for abstract reviews, DOI citations, and one-click citation copying.
+6. **Enterprise Capabilities & Research Publications**:
+   - Detailed specification inspector for petascale AI assembly, single-cell spatial transcriptomics, and de-novo protein design.
+   - Peer-reviewed whitepaper repository with abstract modals, DOI links, and one-click citation copying.
 
 ---
 
-## Design and Animation Approach
+## Architecture & Visual Identity
 
-### Visual Identity and Atmospheric Architecture
-The visual identity draws inspiration from cutting-edge biotechnology interfaces (such as DeepPiction and structural biology tools). The color system uses a dark obsidian base (`#060914`) paired with soft periwinkle ambient gradients (`#9AB6EB`), electric cyan (`#00F2FE`), and emerald green (`#10B981`) bioluminescent accents. Glassmorphism paneling with subtle borders (`border-white/20`) provides visual hierarchy without clutter.
+### Color System & Visual Identity
+Designed with a deep enterprise biotech dark obsidian base (`#030712`, `#0b0f19`), deep royal azure blue (`#0284c7`, `#38bdf8`), bioluminescent emerald green (`#10b981`), and platinum slate typography (`#f8fafc`).
 
 ### Typography System
-- **Headlines**: Outfit (clean geometric sans-serif for strong mathematical clarity).
-- **Body & Controls**: Plus Jakarta Sans (high-legibility body font for enterprise web applications).
+- **Headlines**: Outfit (clean geometric sans-serif for clarity).
+- **Body & Controls**: Plus Jakarta Sans (high-legibility body font).
 - **Scientific Data & Telemetry**: JetBrains Mono (monospace font for sequence data, formulas, and metric readouts).
 
-### 3D Canvas and Particle Physics Engine
-The hero 3D DNA helix is built using a lightweight, custom HTML5 Canvas rendering loop rather than heavy external 3D model files. This approach guarantees 60 FPS performance, fast initial page load times, and offline execution capabilities. The engine calculates perspective projections, Z-sorting depth ordering, and High-DPI retina scaling dynamically.
-
-### Micro-Interactions and Motion Design
-Framer Motion is used for scroll-triggered section entries, tab transitions, and layout morphs. Interactive components utilize spring physics (`cubic-bezier(0.16, 1, 0.3, 1)`) for fluid feedback upon user interaction.
+### 3D WebGL Rendering
+Built on Three.js (`THREE.WebGLRenderer`, `THREE.PerspectiveCamera`, `THREE.Scene`) with custom PBR standard materials, emissive lighting, point lights, and optimized requestAnimationFrame dampening loops.
 
 ---
 
 ## Tech Stack
 
-- **Frontend Library**: React 18
+- **Frontend Framework**: React 18
 - **Language**: TypeScript (Strict Mode)
+- **3D Graphics Engine**: Three.js (`three` ^0.170.0)
 - **Build Tooling**: Vite 5
 - **Styling**: Tailwind CSS v3 + Custom PostCSS Configuration
 - **Animation Framework**: Framer Motion
-- **Visual Engine**: HTML5 Canvas 2D/3D Rendering Pipeline
 - **Icon System**: Lucide React
 
 ---
@@ -88,13 +90,17 @@ Framer Motion is used for scroll-triggered section entries, tab transitions, and
    ```
    Open your browser at `http://localhost:3000`.
 
-4. **Create a Production Build**:
+4. **Type Check**:
+   ```bash
+   npx tsc --noEmit
+   ```
+
+5. **Create a Production Build**:
    ```bash
    npm run build
    ```
-   This command compiles TypeScript definitions and generates an optimized production bundle inside the `dist/` directory.
 
-5. **Preview Production Build**:
+6. **Preview Production Build**:
    ```bash
    npm run preview
    ```

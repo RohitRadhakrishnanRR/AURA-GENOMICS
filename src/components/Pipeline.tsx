@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, Activity, Atom, TestTube, CheckCircle, ChevronRight, Sliders, Server, ShieldAlert, Image as ImageIcon } from 'lucide-react';
+import { Search, Activity, Atom, TestTube, Server } from 'lucide-react';
+import { MoleculeViewer3D } from './MoleculeViewer3D';
 
 export const Pipeline: React.FC = () => {
   const [selectedStage, setSelectedStage] = useState<number>(1);
@@ -23,7 +24,6 @@ export const Pipeline: React.FC = () => {
       },
       details:
         'Scanning multi-omics database of 4.2M clinical samples to pinpoint oncogenic drivers and identify vulnerable allosteric binding pockets.',
-      imageUrl: '/images/target_discovery.jpg',
     },
     {
       id: 2,
@@ -42,7 +42,6 @@ export const Pipeline: React.FC = () => {
       },
       details:
         'Simulating quantum-mechanical electrostatic forces to optimize molecular ligand docking with zero sterical hindrance.',
-      imageUrl: '/images/molecular_docking.jpg',
     },
     {
       id: 3,
@@ -61,7 +60,6 @@ export const Pipeline: React.FC = () => {
       },
       details:
         'Translating validated molecular designs directly to automated robotic oligonucleotide synthesizers with real-time mass spectrometry QC.',
-      imageUrl: '/images/drug_distribution.jpg',
     },
     {
       id: 4,
@@ -80,7 +78,6 @@ export const Pipeline: React.FC = () => {
       },
       details:
         'Predicting hepatic clearance, tissue distribution, and cardiotoxicity in digital twin organoid models prior to wet-lab trials.',
-      imageUrl: '/images/spatial_architecture.jpg',
     },
   ];
 
@@ -104,7 +101,7 @@ export const Pipeline: React.FC = () => {
             </h2>
           </div>
           <p className="text-slate-300 text-sm max-w-md font-light">
-            Click any phase to inspect real-time molecular data parameters, docking kinetics, and automated synthesis status.
+            Click any phase to inspect real-time 3D molecular data parameters, docking kinetics, and automated synthesis status.
           </p>
         </div>
 
@@ -172,34 +169,22 @@ export const Pipeline: React.FC = () => {
             className="glass-panel p-8 sm:p-10 rounded-3xl border border-emerald-400/30 bg-slate-950/90 grid grid-cols-1 lg:grid-cols-12 gap-8 shadow-2xl"
           >
             {/* Left Info */}
-            <div className="lg:col-span-6 space-y-4">
-              <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
-                <span className="text-xs font-mono text-emerald-300 font-bold uppercase tracking-wider">
-                  TELEMETRY INSPECTOR — {current.short}
-                </span>
-              </div>
+            <div className="lg:col-span-6 space-y-4 flex flex-col justify-between">
+              <div className="space-y-3">
+                <div className="flex items-center gap-2">
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+                  <span className="text-xs font-mono text-emerald-300 font-bold uppercase tracking-wider">
+                    TELEMETRY INSPECTOR — {current.short}
+                  </span>
+                </div>
 
-              <h3 className="text-2xl sm:text-3xl font-display font-bold text-white">
-                {current.title}
-              </h3>
+                <h3 className="text-2xl sm:text-3xl font-display font-bold text-white">
+                  {current.title}
+                </h3>
 
-              <p className="text-slate-200 text-sm font-light leading-relaxed">
-                {current.details}
-              </p>
-
-              {/* Stage Image Preview */}
-              <div className="relative h-40 rounded-2xl overflow-hidden border border-white/15 shadow-xl my-3 bg-slate-900">
-                <img
-                  src={current.imageUrl}
-                  alt={current.title}
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent" />
-                <span className="absolute bottom-3 left-4 text-xs font-mono text-emerald-300 flex items-center gap-1.5">
-                  <ImageIcon className="w-3.5 h-3.5" />
-                  Stage Visual Telemetry Render
-                </span>
+                <p className="text-slate-200 text-sm font-light leading-relaxed">
+                  {current.details}
+                </p>
               </div>
 
               <div className="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-2 text-xs font-mono text-slate-200">
@@ -212,36 +197,22 @@ export const Pipeline: React.FC = () => {
                   <span className="text-emerald-300 font-bold">{current.telemetry.targetGene}</span>
                 </div>
               </div>
+
+              <div className="grid grid-cols-2 gap-3 text-xs font-mono">
+                <div className="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1">
+                  <span className="text-slate-400 block">Binding Affinity</span>
+                  <span className="text-lg font-bold text-emerald-300 block">{current.telemetry.bindingAffinity}</span>
+                </div>
+                <div className="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1">
+                  <span className="text-slate-400 block">Processing Rate</span>
+                  <span className="text-lg font-bold text-cyan-300 block">{current.telemetry.processingSpeed}</span>
+                </div>
+              </div>
             </div>
 
-            {/* Right Telemetry Cards */}
-            <div className="lg:col-span-6 grid grid-cols-2 gap-4 text-xs font-mono my-auto">
-              <div className="p-5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-1 shadow-md">
-                <span className="text-slate-400">Binding Affinity (Kd)</span>
-                <p className="text-xl font-bold text-emerald-300">{current.telemetry.bindingAffinity}</p>
-                <span className="text-[10px] text-slate-400">Sub-nanomolar precision</span>
-              </div>
-
-              <div className="p-5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-1 shadow-md">
-                <span className="text-slate-400">Processing Rate</span>
-                <p className="text-xl font-bold text-cyan-300">{current.telemetry.processingSpeed}</p>
-                <span className="text-[10px] text-slate-400">GPU Cluster Acceleration</span>
-              </div>
-
-              <div className="p-5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-1 shadow-md">
-                <span className="text-slate-400">Model Confidence</span>
-                <p className="text-xl font-bold text-indigo-300">{current.telemetry.confidenceScore}</p>
-                <span className="text-[10px] text-slate-400">Cross-validated 10k trials</span>
-              </div>
-
-              <div className="p-5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-1 shadow-md">
-                <span className="text-slate-400">Pipeline Status</span>
-                <p className="text-xl font-bold text-emerald-300 flex items-center gap-1.5">
-                  <CheckCircle className="w-4 h-4 text-emerald-400" />
-                  {current.telemetry.status}
-                </p>
-                <span className="text-[10px] text-slate-400">Ready for Foundry Dispatch</span>
-              </div>
+            {/* Right: Real-time 3D WebGL Molecule Viewport */}
+            <div className="lg:col-span-6 flex flex-col h-[400px]">
+              <MoleculeViewer3D className="w-full h-full" />
             </div>
           </motion.div>
         </AnimatePresence>

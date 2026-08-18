@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Dna, Send, CheckCircle2, Globe, Shield, ArrowUpRight, Cpu, Sparkles } from 'lucide-react';
+import { Dna, Send, CheckCircle2, Globe, ArrowUpRight, Sparkles } from 'lucide-react';
 
 export const FooterCTA: React.FC = () => {
   const [email, setEmail] = useState('');
