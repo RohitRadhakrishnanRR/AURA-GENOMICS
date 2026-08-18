@@ -93,8 +93,8 @@ export const MoleculeViewer3D: React.FC<MoleculeViewer3DProps> = ({ className = 
     const container = containerRef.current;
     if (!container) return;
 
-    const width = container.clientWidth || 400;
-    const height = container.clientHeight || 260;
+    const width = container.clientWidth || 340;
+    const height = container.clientHeight || 240;
 
     // 1. Setup Scene
     const scene = new THREE.Scene();
@@ -254,26 +254,26 @@ export const MoleculeViewer3D: React.FC<MoleculeViewer3DProps> = ({ className = 
   }, [selectedPreset, renderStyle, autoRotate]);
 
   return (
-    <div className={`relative flex flex-col justify-between h-full bg-slate-950/90 rounded-2xl border border-white/20 p-4 overflow-hidden ${className}`}>
+    <div className={`relative flex flex-col justify-between h-full bg-slate-950/90 rounded-2xl border border-white/20 p-3 sm:p-4 overflow-hidden ${className}`}>
       {/* Header Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-white/10 z-10 shrink-0">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-white/10 z-10 shrink-0">
         <div>
-          <h4 className="text-sm font-display font-bold text-white flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-cyan-300" />
+          <h4 className="text-xs sm:text-sm font-display font-bold text-white flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-cyan-300 shrink-0" />
             <span>{selectedPreset.name}</span>
           </h4>
-          <p className="text-[11px] font-mono text-slate-400 mt-0.5">
+          <p className="text-[10px] sm:text-[11px] font-mono text-slate-400 mt-0.5">
             Formula: <span className="text-cyan-300 font-semibold">{selectedPreset.formula}</span> | MW: <span className="text-emerald-300">{selectedPreset.mw}</span>
           </p>
         </div>
 
         {/* Preset Selector */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5">
           {MOLECULE_PRESETS.map((preset) => (
             <button
               key={preset.id}
               onClick={() => setSelectedPreset(preset)}
-              className={`px-2.5 py-1 rounded-lg text-[11px] font-mono transition-all ${
+              className={`px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg text-[10px] sm:text-[11px] font-mono transition-all ${
                 selectedPreset.id === preset.id
                   ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 font-bold'
                   : 'bg-white/5 text-slate-300 hover:bg-white/10'
@@ -286,46 +286,46 @@ export const MoleculeViewer3D: React.FC<MoleculeViewer3DProps> = ({ className = 
       </div>
 
       {/* 3D WebGL Canvas Viewport */}
-      <div className="relative flex-1 min-h-[220px] w-full my-2 rounded-xl overflow-hidden cursor-grab active:cursor-grabbing bg-slate-950/60">
+      <div className="relative flex-1 min-h-[200px] sm:min-h-[220px] w-full my-2 rounded-xl overflow-hidden cursor-grab active:cursor-grabbing bg-slate-950/60">
         <div ref={containerRef} className="w-full h-full" />
 
         {/* Render Style Overlay Toolbar */}
-        <div className="absolute bottom-2.5 left-2.5 flex items-center gap-1.5 p-1 rounded-xl bg-slate-900/95 border border-white/20 backdrop-blur-md z-10 shadow-lg">
+        <div className="absolute bottom-2 left-2 flex flex-wrap items-center gap-1 p-1 rounded-xl bg-slate-900/95 border border-white/20 backdrop-blur-md z-10 shadow-lg">
           <button
             onClick={() => setRenderStyle('ball-and-stick')}
-            className={`px-2 py-1 rounded-lg text-[10px] font-mono flex items-center gap-1 transition-all ${
+            className={`px-2 py-0.5 rounded-lg text-[9px] sm:text-[10px] font-mono flex items-center gap-1 transition-all ${
               renderStyle === 'ball-and-stick' ? 'bg-cyan-400 text-black font-bold' : 'text-slate-300 hover:text-white'
             }`}
           >
-            <Box className="w-3 h-3" />
+            <Box className="w-3 h-3 shrink-0" />
             <span>Ball & Stick</span>
           </button>
 
           <button
             onClick={() => setRenderStyle('spacefill')}
-            className={`px-2 py-1 rounded-lg text-[10px] font-mono flex items-center gap-1 transition-all ${
+            className={`px-2 py-0.5 rounded-lg text-[9px] sm:text-[10px] font-mono flex items-center gap-1 transition-all ${
               renderStyle === 'spacefill' ? 'bg-cyan-400 text-black font-bold' : 'text-slate-300 hover:text-white'
             }`}
           >
-            <Eye className="w-3 h-3" />
+            <Eye className="w-3 h-3 shrink-0" />
             <span>Spacefill</span>
           </button>
 
           <button
             onClick={() => setRenderStyle('ribbon')}
-            className={`px-2 py-1 rounded-lg text-[10px] font-mono flex items-center gap-1 transition-all ${
+            className={`px-2 py-0.5 rounded-lg text-[9px] sm:text-[10px] font-mono flex items-center gap-1 transition-all ${
               renderStyle === 'ribbon' ? 'bg-cyan-400 text-black font-bold' : 'text-slate-300 hover:text-white'
             }`}
           >
-            <Layers className="w-3 h-3" />
-            <span>Ribbon Mesh</span>
+            <Layers className="w-3 h-3 shrink-0" />
+            <span>Ribbon</span>
           </button>
         </div>
 
         {/* Auto Rotate Toggle Button */}
         <button
           onClick={() => setAutoRotate(!autoRotate)}
-          className={`absolute bottom-2.5 right-2.5 p-1.5 rounded-xl border backdrop-blur-md transition-all z-10 ${
+          className={`absolute bottom-2 right-2 p-1.5 rounded-xl border backdrop-blur-md transition-all z-10 ${
             autoRotate ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40' : 'bg-slate-900/95 text-slate-400 border-white/20'
           }`}
           title="Toggle Auto 3D Spin"
@@ -334,29 +334,29 @@ export const MoleculeViewer3D: React.FC<MoleculeViewer3DProps> = ({ className = 
         </button>
       </div>
 
-      {/* Legend & Stats Footer Pill Bar (Completely inside the container box with padding) */}
-      <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-slate-900/90 border border-white/10 text-[10px] sm:text-[11px] font-mono text-slate-200 z-10 shrink-0">
-        <div className="flex items-center gap-3">
+      {/* Responsive Atom Legend & Stats Footer Pill Bar (Multi-row wrapping on Mobile) */}
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-slate-900/90 border border-white/10 text-[10px] sm:text-[11px] font-mono text-slate-200 z-10 shrink-0">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 w-full sm:w-auto">
           <div className="flex items-center gap-1">
-            <span className="w-2.5 h-2.5 rounded-full bg-slate-500" />
+            <span className="w-2 h-2 rounded-full bg-slate-500 shrink-0" />
             <span>Carbon</span>
           </div>
           <div className="flex items-center gap-1">
-            <span className="w-2.5 h-2.5 rounded-full bg-blue-500" />
+            <span className="w-2 h-2 rounded-full bg-blue-500 shrink-0" />
             <span>Nitrogen</span>
           </div>
           <div className="flex items-center gap-1">
-            <span className="w-2.5 h-2.5 rounded-full bg-red-500" />
+            <span className="w-2 h-2 rounded-full bg-red-500 shrink-0" />
             <span>Oxygen</span>
           </div>
           <div className="flex items-center gap-1">
-            <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
+            <span className="w-2 h-2 rounded-full bg-amber-500 shrink-0" />
             <span>Phosphorus</span>
           </div>
         </div>
 
-        <div className="flex items-center gap-1 text-emerald-400 font-bold">
-          <ShieldCheck className="w-3.5 h-3.5" />
+        <div className="flex items-center gap-1 text-emerald-400 font-bold text-[9px] sm:text-[10px] shrink-0 pt-0.5 sm:pt-0">
+          <ShieldCheck className="w-3 h-3 shrink-0" />
           <span>Sub-Angstrom Resolution</span>
         </div>
       </div>
