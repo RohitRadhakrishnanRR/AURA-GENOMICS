@@ -12,8 +12,12 @@
     --emerald-glow: #10B981;
   }
 
+  html, body {
+    scroll-behavior: smooth !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
   html {
-    scroll-behavior: smooth;
     scroll-padding-top: 5.5rem;
   }
 
