@@ -158,64 +158,68 @@ export const Pipeline: React.FC = () => {
           </div>
         </div>
 
-        {/* Selected Stage Telemetry Inspector HUD */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={current.id}
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -15 }}
-            transition={{ duration: 0.3 }}
-            className="glass-panel p-8 sm:p-10 rounded-3xl border border-emerald-400/30 bg-slate-950/90 grid grid-cols-1 lg:grid-cols-12 gap-8 shadow-2xl"
-          >
-            {/* Left Info */}
-            <div className="lg:col-span-6 space-y-4 flex flex-col justify-between">
-              <div className="space-y-3">
-                <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
-                  <span className="text-xs font-mono text-emerald-300 font-bold uppercase tracking-wider">
-                    TELEMETRY INSPECTOR — {current.short}
-                  </span>
+        {/* Outer Container Panel */}
+        <div className="glass-panel p-8 sm:p-10 rounded-3xl border border-emerald-400/30 bg-slate-950/90 grid grid-cols-1 lg:grid-cols-12 gap-8 shadow-2xl items-stretch">
+          
+          {/* Left Telemetry Inspector */}
+          <div className="lg:col-span-6 flex flex-col justify-between min-h-[420px]">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={current.id}
+                initial={{ opacity: 0, x: -12 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: 12 }}
+                transition={{ duration: 0.25, ease: 'easeOut' }}
+                className="space-y-4 flex flex-col justify-between h-full"
+              >
+                <div className="space-y-3">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+                    <span className="text-xs font-mono text-emerald-300 font-bold uppercase tracking-wider">
+                      TELEMETRY INSPECTOR — {current.short}
+                    </span>
+                  </div>
+
+                  <h3 className="text-2xl sm:text-3xl font-display font-bold text-white">
+                    {current.title}
+                  </h3>
+
+                  <p className="text-slate-200 text-sm font-light leading-relaxed">
+                    {current.details}
+                  </p>
                 </div>
 
-                <h3 className="text-2xl sm:text-3xl font-display font-bold text-white">
-                  {current.title}
-                </h3>
-
-                <p className="text-slate-200 text-sm font-light leading-relaxed">
-                  {current.details}
-                </p>
-              </div>
-
-              <div className="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-2 text-xs font-mono text-slate-200">
-                <div className="flex justify-between">
-                  <span className="text-slate-400">Molecule Formula:</span>
-                  <span className="text-cyan-300 font-bold">{current.telemetry.formula}</span>
+                <div className="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-2 text-xs font-mono text-slate-200">
+                  <div className="flex justify-between">
+                    <span className="text-slate-400">Molecule Formula:</span>
+                    <span className="text-cyan-300 font-bold">{current.telemetry.formula}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-slate-400">Target Gene Matrix:</span>
+                    <span className="text-emerald-300 font-bold">{current.telemetry.targetGene}</span>
+                  </div>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-slate-400">Target Gene Matrix:</span>
-                  <span className="text-emerald-300 font-bold">{current.telemetry.targetGene}</span>
-                </div>
-              </div>
 
-              <div className="grid grid-cols-2 gap-3 text-xs font-mono">
-                <div className="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1">
-                  <span className="text-slate-400 block">Binding Affinity</span>
-                  <span className="text-lg font-bold text-emerald-300 block">{current.telemetry.bindingAffinity}</span>
+                <div className="grid grid-cols-2 gap-3 text-xs font-mono">
+                  <div className="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1">
+                    <span className="text-slate-400 block">Binding Affinity</span>
+                    <span className="text-lg font-bold text-emerald-300 block">{current.telemetry.bindingAffinity}</span>
+                  </div>
+                  <div className="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1">
+                    <span className="text-slate-400 block">Processing Rate</span>
+                    <span className="text-lg font-bold text-cyan-300 block">{current.telemetry.processingSpeed}</span>
+                  </div>
                 </div>
-                <div className="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1">
-                  <span className="text-slate-400 block">Processing Rate</span>
-                  <span className="text-lg font-bold text-cyan-300 block">{current.telemetry.processingSpeed}</span>
-                </div>
-              </div>
-            </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
 
-            {/* Right: Real-time 3D WebGL Molecule Viewport */}
-            <div className="lg:col-span-6 flex flex-col h-[400px]">
-              <MoleculeViewer3D className="w-full h-full" />
-            </div>
-          </motion.div>
-        </AnimatePresence>
+          {/* Right 3D Molecule Viewport */}
+          <div className="lg:col-span-6 flex flex-col min-h-[440px]">
+            <MoleculeViewer3D className="w-full h-full" />
+          </div>
+
+        </div>
 
       </div>
     </section>

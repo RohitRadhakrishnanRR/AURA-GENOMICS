@@ -94,7 +94,7 @@ export const MoleculeViewer3D: React.FC<MoleculeViewer3DProps> = ({ className = 
     if (!container) return;
 
     const width = container.clientWidth || 400;
-    const height = container.clientHeight || 400;
+    const height = container.clientHeight || 260;
 
     // 1. Setup Scene
     const scene = new THREE.Scene();
@@ -102,7 +102,7 @@ export const MoleculeViewer3D: React.FC<MoleculeViewer3DProps> = ({ className = 
 
     // 2. Camera
     const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
-    camera.position.set(0, 0, 12);
+    camera.position.set(0, 0, 11);
 
     // 3. Renderer
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
@@ -254,15 +254,15 @@ export const MoleculeViewer3D: React.FC<MoleculeViewer3DProps> = ({ className = 
   }, [selectedPreset, renderStyle, autoRotate]);
 
   return (
-    <div className={`relative flex flex-col h-full bg-slate-950/80 rounded-2xl border border-white/20 p-4 ${className}`}>
+    <div className={`relative flex flex-col justify-between h-full bg-slate-950/90 rounded-2xl border border-white/20 p-4 overflow-hidden ${className}`}>
       {/* Header Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-white/10 z-10">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-white/10 z-10 shrink-0">
         <div>
           <h4 className="text-sm font-display font-bold text-white flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-cyan-300" />
             <span>{selectedPreset.name}</span>
           </h4>
-          <p className="text-xs font-mono text-slate-400">
+          <p className="text-[11px] font-mono text-slate-400 mt-0.5">
             Formula: <span className="text-cyan-300 font-semibold">{selectedPreset.formula}</span> | MW: <span className="text-emerald-300">{selectedPreset.mw}</span>
           </p>
         </div>
@@ -275,7 +275,7 @@ export const MoleculeViewer3D: React.FC<MoleculeViewer3DProps> = ({ className = 
               onClick={() => setSelectedPreset(preset)}
               className={`px-2.5 py-1 rounded-lg text-[11px] font-mono transition-all ${
                 selectedPreset.id === preset.id
-                  ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-400/40'
+                  ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 font-bold'
                   : 'bg-white/5 text-slate-300 hover:bg-white/10'
               }`}
             >
@@ -286,38 +286,38 @@ export const MoleculeViewer3D: React.FC<MoleculeViewer3DProps> = ({ className = 
       </div>
 
       {/* 3D WebGL Canvas Viewport */}
-      <div className="relative flex-1 min-h-[300px] w-full my-2 rounded-xl overflow-hidden cursor-grab active:cursor-grabbing">
+      <div className="relative flex-1 min-h-[220px] w-full my-2 rounded-xl overflow-hidden cursor-grab active:cursor-grabbing bg-slate-950/60">
         <div ref={containerRef} className="w-full h-full" />
 
         {/* Render Style Overlay Toolbar */}
-        <div className="absolute bottom-3 left-3 flex items-center gap-1.5 p-1 rounded-xl bg-slate-900/90 border border-white/20 backdrop-blur-md z-10">
+        <div className="absolute bottom-2.5 left-2.5 flex items-center gap-1.5 p-1 rounded-xl bg-slate-900/95 border border-white/20 backdrop-blur-md z-10 shadow-lg">
           <button
             onClick={() => setRenderStyle('ball-and-stick')}
-            className={`px-2.5 py-1 rounded-lg text-[11px] font-mono flex items-center gap-1.5 transition-all ${
+            className={`px-2 py-1 rounded-lg text-[10px] font-mono flex items-center gap-1 transition-all ${
               renderStyle === 'ball-and-stick' ? 'bg-cyan-400 text-black font-bold' : 'text-slate-300 hover:text-white'
             }`}
           >
-            <Box className="w-3.5 h-3.5" />
+            <Box className="w-3 h-3" />
             <span>Ball & Stick</span>
           </button>
 
           <button
             onClick={() => setRenderStyle('spacefill')}
-            className={`px-2.5 py-1 rounded-lg text-[11px] font-mono flex items-center gap-1.5 transition-all ${
+            className={`px-2 py-1 rounded-lg text-[10px] font-mono flex items-center gap-1 transition-all ${
               renderStyle === 'spacefill' ? 'bg-cyan-400 text-black font-bold' : 'text-slate-300 hover:text-white'
             }`}
           >
-            <Eye className="w-3.5 h-3.5" />
+            <Eye className="w-3 h-3" />
             <span>Spacefill</span>
           </button>
 
           <button
             onClick={() => setRenderStyle('ribbon')}
-            className={`px-2.5 py-1 rounded-lg text-[11px] font-mono flex items-center gap-1.5 transition-all ${
+            className={`px-2 py-1 rounded-lg text-[10px] font-mono flex items-center gap-1 transition-all ${
               renderStyle === 'ribbon' ? 'bg-cyan-400 text-black font-bold' : 'text-slate-300 hover:text-white'
             }`}
           >
-            <Layers className="w-3.5 h-3.5" />
+            <Layers className="w-3 h-3" />
             <span>Ribbon Mesh</span>
           </button>
         </div>
@@ -325,20 +325,20 @@ export const MoleculeViewer3D: React.FC<MoleculeViewer3DProps> = ({ className = 
         {/* Auto Rotate Toggle Button */}
         <button
           onClick={() => setAutoRotate(!autoRotate)}
-          className={`absolute bottom-3 right-3 p-2 rounded-xl border backdrop-blur-md transition-all z-10 ${
-            autoRotate ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40' : 'bg-slate-900/90 text-slate-400 border-white/20'
+          className={`absolute bottom-2.5 right-2.5 p-1.5 rounded-xl border backdrop-blur-md transition-all z-10 ${
+            autoRotate ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40' : 'bg-slate-900/95 text-slate-400 border-white/20'
           }`}
           title="Toggle Auto 3D Spin"
         >
-          <RotateCcw className={`w-4 h-4 ${autoRotate ? 'animate-spin' : ''}`} />
+          <RotateCcw className={`w-3.5 h-3.5 ${autoRotate ? 'animate-spin' : ''}`} />
         </button>
       </div>
 
-      {/* Legend & Stats Footer */}
-      <div className="flex items-center justify-between pt-2 border-t border-white/10 text-[11px] font-mono text-slate-300 z-10">
+      {/* Legend & Stats Footer Pill Bar (Completely inside the container box with padding) */}
+      <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-slate-900/90 border border-white/10 text-[10px] sm:text-[11px] font-mono text-slate-200 z-10 shrink-0">
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1">
-            <span className="w-2.5 h-2.5 rounded-full bg-slate-600" />
+            <span className="w-2.5 h-2.5 rounded-full bg-slate-500" />
             <span>Carbon</span>
           </div>
           <div className="flex items-center gap-1">
@@ -355,7 +355,7 @@ export const MoleculeViewer3D: React.FC<MoleculeViewer3DProps> = ({ className = 
           </div>
         </div>
 
-        <div className="flex items-center gap-1 text-emerald-400">
+        <div className="flex items-center gap-1 text-emerald-400 font-bold">
           <ShieldCheck className="w-3.5 h-3.5" />
           <span>Sub-Angstrom Resolution</span>
         </div>
