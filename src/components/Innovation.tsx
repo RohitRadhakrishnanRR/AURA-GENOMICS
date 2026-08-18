@@ -1,144 +1,103 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Dna, Cpu, Layers, Sparkles, Zap, Binary } from 'lucide-react';
-import { DomainModel3D } from './DomainModel3D';
+import { Dna, Cpu, Layers, Sparkles, CheckCircle2, Zap, ArrowRight, Binary, Image as ImageIcon } from 'lucide-react';
 
 export const Innovation: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'crispr' | 'protein' | 'epigenetics'>('crispr');
+  // Epigenomic Mapping set as the FIRST active tab by default
+  const [activeTab, setActiveTab] = useState<'epigenetics' | 'crispr' | 'protein'>('epigenetics');
   const [comparisonMode, setComparisonMode] = useState<'aura' | 'traditional'>('aura');
 
   const tabData = {
-    crispr: {
-      domainId: 3,
-      title: 'Precision CRISPR-Cas13 Epigenetic Editing',
-      subtitle: 'Sub-Angstrom Off-Target Binding Elimination',
+    epigenetics: {
+      title: 'Epigenomic Cell Reprogramming & Mapping',
+      subtitle: 'Restoring youthful gene expression cascades through targeted histone editing.',
       description:
-        'Our generative deep learning platform optimizes guide RNA secondary structure, delivering 99.94% binding specificity with zero off-target DNA cleavage across multi-locus gene targets.',
-      imageCaption: '3D WebGL Structural Cas13 Ribonucleoprotein Model',
+        'Demethylating critical locus promoters without altering underlying DNA sequences. Restores mitochondrial respiration and cellular homeostasis in aging tissue matrices.',
       metrics: [
-        { label: 'Off-Target Safety', value: '99.94%' },
-        { label: 'Synthesis Cycle', value: '< 14 Days' },
-        { label: 'Model Confidence', value: '0.45 Å RMSD' },
+        { label: 'DNA Methylation Reset', value: '88.5%' },
+        { label: 'Mitochondrial Surge', value: '+340%' },
+        { label: 'Cell Line Longevity', value: '4.8x' },
       ],
-      codeSnippet: `// Aura Genomic AI Guide Optimizer v4.2
-const gRNA = await AuraEngine.optimizeGuide({
-  targetLocus: "TP53-EXON-7",
-  maxOffTargetKd: 0.01, // Picomolar threshold
-  structuralFolding: "SUB_ANGSTROM_3D"
-});`,
-      comparison: {
-        aura: { time: '14 Days', accuracy: '99.94%', cost: '$4.2k / Lead' },
-        traditional: { time: '18 Months', accuracy: '82.40%', cost: '$180k / Lead' },
-      },
+      codeSnippet: `MethylationTarget = "Oct4_Promoter_Island_3"\ndCas9_Tet1_Recruit(Locus="Chr11-p15.5")\nEpigeneticAgeDelta = -18.2 Years`,
+      icon: Layers,
+      imageUrl: '/images/epigenetics.jpg',
+      imageCaption: 'Stem Cell Epigenetic Reprogramming & Chromatin Dynamics',
+    },
+    crispr: {
+      title: 'Precision CRISPR-Cas13 AI Targeting',
+      subtitle: 'Eliminating off-target genomic modifications with predictive structural modeling.',
+      description:
+        'Our proprietary transformer model analyzes multi-modal genomic sequences to design gRNA constructs with zero off-target binding across 3 billion base pairs in human somatic tissue.',
+      metrics: [
+        { label: 'Off-target binding', value: '0.002%' },
+        { label: 'Cleavage efficiency', value: '99.8%' },
+        { label: 'gRNA Design Speed', value: '1.4 Sec' },
+      ],
+      codeSnippet: `gRNA_Target = "5'-AUG-CCG-UAA-GCU-GCA-3'"\nPredictorScore(Cas13_Variant_X) = 0.9994\nOffTargetMatches = 0 [Whole Genome Benchmark]`,
+      icon: Dna,
+      imageUrl: '/images/crispr_targeting.jpg',
+      imageCaption: '3D Molecular CRISPR-Cas13 Ligand Binding Visualization',
     },
     protein: {
-      domainId: 1,
-      title: 'Generative De-Novo Protein Structure Synthesis',
-      subtitle: 'Petascale Folding & Allosteric Pocket Discovery',
+      title: 'De Novo Protein Structure Synthesis',
+      subtitle: 'Folding functional enzymes from scratch without natural template restrictions.',
       description:
-        'Simulating 1.2M atomic conformations per second using 3D graph neural networks. Rapidly folding novel therapeutic enzymes and synthetic antibody scaffolds.',
-      imageCaption: '3D WebGL Generative Protein Scaffold Wireframe',
+        'By combining diffusion generative models with quantum chemical energy calculations, Aura designs custom therapeutic antibodies and synthetic biocatalysts with sub-angstrom atomic accuracy.',
       metrics: [
-        { label: 'Docking Conformations', value: '1.2M / sec' },
-        { label: 'Allosteric Accuracy', value: '99.88%' },
-        { label: 'Lead Lead Time', value: '< 48 Hours' },
+        { label: 'Atomic Resolution', value: '0.45 Å' },
+        { label: 'Solubility Rate', value: '96.4%' },
+        { label: 'Affinity Kd', value: '1.2 pM' },
       ],
-      codeSnippet: `// 3D Protein Scaffold Synthesis
-const scaffold = await ProteinDiffusion.generate({
-  targetPocket: "KRAS-G12C-ALLOSTERIC",
-  backboneType: "ALPHA_BETA_BARREL",
-  solubilityScore: 0.98
-});`,
-      comparison: {
-        aura: { time: '48 Hours', accuracy: '99.88%', cost: '$1.8k / Lead' },
-        traditional: { time: '12 Months', accuracy: '74.10%', cost: '$250k / Lead' },
-      },
-    },
-    epigenetics: {
-      domainId: 5,
-      title: 'Single-Cell Epigenomic Chromatin Mapping',
-      subtitle: '3D Histone Methylation & Transcriptome Dynamics',
-      description:
-        'Profiling chromatin accessibility and 3D genome architecture at single-cell resolution across 4.2M patient tissue samples.',
-      imageCaption: '3D WebGL Chromatin Loop & Histone Mesh',
-      metrics: [
-        { label: 'Single-Cell Resolution', value: '100k Cells/Run' },
-        { label: 'Locus Coverage', value: '99.99%' },
-        { label: 'Processing Speed', value: '4.2 Sec/Biopsy' },
-      ],
-      codeSnippet: `// Single-Cell Chromatin Analysis
-const epigenomeMap = await SingleCellOmics.profile({
-  sampleId: "CLINICAL-BIOPSY-8891",
-  histoneMarks: ["H3K4me3", "H3K27ac"],
-  spatialResolution: "SUB_CELLULAR"
-});`,
-      comparison: {
-        aura: { time: '4.2 Seconds', accuracy: '99.99%', cost: '$0.4k / Assay' },
-        traditional: { time: '3 Weeks', accuracy: '88.50%', cost: '$25k / Assay' },
-      },
+      codeSnippet: `Structure_Fold = GenerateEnzyme(Target="KRAS-G12D")\nRefinementSteps = 10,000 [Quantum Electrostatics]\nFreeEnergy = -42.8 kcal/mol`,
+      icon: Cpu,
+      imageUrl: '/images/de_novo_protein.jpg',
+      imageCaption: 'High-Resolution 3D De Novo Protein Folding Simulation',
     },
   };
 
   const currentTab = tabData[activeTab];
 
   return (
-    <section id="innovation" className="relative py-28 bg-[#050811] overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-16">
+    <section id="innovation" className="relative py-28 deeppiction-section-gradient-light overflow-hidden">
+      
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 pill-deeppiction shadow-md">
+        {/* Section Header with DeepPiction Pill */}
+        <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
+          <div className="inline-flex items-center gap-2 pill-deeppiction shadow-lg mx-auto">
             <Sparkles className="w-3.5 h-3.5 text-cyan-300" />
-            <span>PLATFORM INNOVATION</span>
+            <span>SCIENCE & INNOVATION</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-display font-extrabold text-white tracking-tight leading-tight">
-            Accelerating Scientific Discovery <br />
-            <span className="text-gradient-sky">At Unprecedented Scale</span>
+          <h2 className="text-3xl sm:text-5xl font-display font-extrabold tracking-tight text-white leading-tight">
+            Pioneering Synthetic <br />
+            <span className="text-gradient-sky">Molecular Biology</span>
           </h2>
           <p className="text-slate-300 text-sm sm:text-base font-light">
-            Compare traditional wet-lab timelines with Aura Genomics’ exascale AI model execution.
+            Moving biotechnology from slow trial-and-error chemistry to deterministic, digital code execution.
           </p>
         </div>
 
-        {/* Tab Navigation Pill Bar */}
-        <div className="flex justify-center">
-          <div className="glass-panel p-1.5 rounded-2xl border border-white/20 flex flex-wrap gap-2 bg-slate-950/80 shadow-xl">
-            <button
-              onClick={() => setActiveTab('crispr')}
-              className={`px-5 py-2.5 rounded-xl text-xs font-mono font-semibold transition-all flex items-center gap-2 ${
-                activeTab === 'crispr'
-                  ? 'bg-gradient-to-r from-cyan-400 to-teal-300 text-slate-950 shadow-[0_0_20px_rgba(0,242,254,0.4)]'
-                  : 'text-slate-300 hover:text-white hover:bg-white/5'
-              }`}
-            >
-              <Dna className="w-4 h-4" />
-              <span>CRISPR-Cas13 Editing</span>
-            </button>
-
-            <button
-              onClick={() => setActiveTab('protein')}
-              className={`px-5 py-2.5 rounded-xl text-xs font-mono font-semibold transition-all flex items-center gap-2 ${
-                activeTab === 'protein'
-                  ? 'bg-gradient-to-r from-cyan-400 to-teal-300 text-slate-950 shadow-[0_0_20px_rgba(0,242,254,0.4)]'
-                  : 'text-slate-300 hover:text-white hover:bg-white/5'
-              }`}
-            >
-              <Cpu className="w-4 h-4" />
-              <span>Generative Protein Folding</span>
-            </button>
-
-            <button
-              onClick={() => setActiveTab('epigenetics')}
-              className={`px-5 py-2.5 rounded-xl text-xs font-mono font-semibold transition-all flex items-center gap-2 ${
-                activeTab === 'epigenetics'
-                  ? 'bg-gradient-to-r from-cyan-400 to-teal-300 text-slate-950 shadow-[0_0_20px_rgba(0,242,254,0.4)]'
-                  : 'text-slate-300 hover:text-white hover:bg-white/5'
-              }`}
-            >
-              <Layers className="w-4 h-4" />
-              <span>Epigenomic Mapping</span>
-            </button>
-          </div>
+        {/* Tab Navigation Controls — Epigenomic Mapping FIRST */}
+        <div className="flex flex-wrap justify-center gap-3 mb-12">
+          {(['epigenetics', 'crispr', 'protein'] as const).map((key) => {
+            const item = tabData[key];
+            const Icon = item.icon;
+            const isActive = activeTab === key;
+            return (
+              <button
+                key={key}
+                onClick={() => setActiveTab(key)}
+                className={`px-6 py-3.5 rounded-2xl font-display font-semibold text-xs sm:text-sm flex items-center gap-2.5 transition-all duration-300 ${
+                  isActive
+                    ? 'glass-panel border-cyan-400/80 text-white shadow-[0_0_30px_rgba(0,242,254,0.3)] scale-105'
+                    : 'bg-slate-950/80 text-slate-400 hover:text-slate-200 border border-slate-800'
+                }`}
+              >
+                <Icon className={`w-4 h-4 ${isActive ? 'text-cyan-300' : 'text-slate-400'}`} />
+                <span>{item.title.split(' ')[0]} {item.title.split(' ')[1]}</span>
+              </button>
+            );
+          })}
         </div>
 
         {/* Active Tab Main Content */}
@@ -151,7 +110,7 @@ const epigenomeMap = await SingleCellOmics.profile({
             transition={{ duration: 0.4 }}
             className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch"
           >
-            {/* Left Description & 3D WebGL Viewport */}
+            {/* Left Description & Image Card */}
             <div className="lg:col-span-6 glass-panel p-8 sm:p-10 rounded-3xl border border-white/20 flex flex-col justify-between space-y-6 shadow-2xl">
               <div className="space-y-4">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono bg-cyan-500/10 text-cyan-300 border border-cyan-500/30">
@@ -171,8 +130,19 @@ const epigenomeMap = await SingleCellOmics.profile({
                   {currentTab.description}
                 </p>
 
-                {/* Real-time 3D WebGL Graphic Model Viewport */}
-                <DomainModel3D domainId={currentTab.domainId} className="my-4" />
+                {/* Embedded Scientific Image View */}
+                <div className="relative h-44 rounded-2xl overflow-hidden border border-white/15 shadow-xl my-4 bg-slate-900">
+                  <img
+                    src={currentTab.imageUrl}
+                    alt={currentTab.title}
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent" />
+                  <span className="absolute bottom-3 left-4 text-xs font-mono text-cyan-200 flex items-center gap-1.5">
+                    <ImageIcon className="w-3.5 h-3.5 text-cyan-400" />
+                    {currentTab.imageCaption}
+                  </span>
+                </div>
               </div>
 
               {/* Metrics Grid */}
@@ -189,75 +159,74 @@ const epigenomeMap = await SingleCellOmics.profile({
             {/* Right Column: Code & Benchmark Preview */}
             <div className="lg:col-span-6 glass-panel p-6 sm:p-8 rounded-3xl border border-cyan-400/30 bg-slate-950/90 flex flex-col justify-between space-y-6 shadow-2xl">
               <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono text-slate-400 flex items-center gap-2">
-                    <Binary className="w-4 h-4 text-cyan-400" />
-                    EXASCALE AI SDK CALL
-                  </span>
-                  <span className="text-[11px] font-mono text-emerald-400 px-2.5 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/30">
-                    STATUS: OPTIMAL
+                <div className="flex items-center justify-between pb-4 border-b border-slate-800 font-mono text-xs text-slate-300">
+                  <div className="flex items-center gap-2">
+                    <Binary className="w-4 h-4 text-cyan-300" />
+                    <span>AURA_ENGINE_EXECUTABLE.py</span>
+                  </div>
+                  <span className="text-emerald-400 flex items-center gap-1">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> EXECUTING
                   </span>
                 </div>
 
-                {/* Code Window */}
-                <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 text-xs font-mono text-cyan-300 overflow-x-auto shadow-inner">
-                  <pre><code>{currentTab.codeSnippet}</code></pre>
-                </div>
+                <pre className="font-mono text-xs sm:text-sm text-cyan-200 bg-slate-900/90 p-5 rounded-2xl border border-slate-800 leading-relaxed overflow-x-auto">
+                  {currentTab.codeSnippet}
+                </pre>
               </div>
 
-              {/* Benchmark Comparison Matrix */}
-              <div className="space-y-4 pt-4 border-t border-slate-800">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono text-slate-300 uppercase tracking-wider">
-                    Performance Benchmark Comparison
-                  </span>
-                  <div className="flex gap-2">
+              {/* Benchmark Toggle Box */}
+              <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-3">
+                <div className="flex items-center justify-between text-xs font-mono text-slate-200">
+                  <span>BENCHMARK COMPARISON</span>
+                  <div className="flex bg-slate-950 p-1 rounded-xl border border-slate-800">
                     <button
                       onClick={() => setComparisonMode('aura')}
-                      className={`px-3 py-1 rounded-lg text-xs font-mono transition-all ${
-                        comparisonMode === 'aura' ? 'bg-cyan-500 text-slate-950 font-bold' : 'text-slate-400 hover:text-white'
+                      className={`px-3 py-1.5 rounded-lg text-[11px] font-bold transition-all ${
+                        comparisonMode === 'aura'
+                          ? 'bg-cyan-400 text-slate-950 shadow-sm'
+                          : 'text-slate-400 hover:text-white'
                       }`}
                     >
-                      Aura AI Engine
+                      AURA PLATFORM
                     </button>
                     <button
                       onClick={() => setComparisonMode('traditional')}
-                      className={`px-3 py-1 rounded-lg text-xs font-mono transition-all ${
-                        comparisonMode === 'traditional' ? 'bg-slate-800 text-slate-200' : 'text-slate-400 hover:text-white'
+                      className={`px-3 py-1.5 rounded-lg text-[11px] font-bold transition-all ${
+                        comparisonMode === 'traditional'
+                          ? 'bg-slate-800 text-white'
+                          : 'text-slate-400 hover:text-white'
                       }`}
                     >
-                      Traditional Wet-Lab
+                      TRADITIONAL WET-LAB
                     </button>
                   </div>
                 </div>
 
-                <div className="grid grid-cols-3 gap-3 font-mono text-xs">
-                  <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 text-center">
-                    <span className="text-slate-400 block mb-1">Time to Lead</span>
-                    <span className={`text-base font-bold ${comparisonMode === 'aura' ? 'text-emerald-300' : 'text-amber-400'}`}>
-                      {currentTab.comparison[comparisonMode].time}
+                {comparisonMode === 'aura' ? (
+                  <div className="p-4 bg-cyan-950/40 border border-cyan-500/30 rounded-xl flex items-center justify-between text-xs font-mono text-cyan-200">
+                    <div>
+                      <p className="font-bold text-white">Discovery Cycle: 14 Days</p>
+                      <p className="text-[11px] text-slate-300">In-Silico Simulation & High-Throughput Synthesis</p>
+                    </div>
+                    <span className="px-3 py-1 bg-cyan-500/20 text-cyan-300 rounded-full font-bold">
+                      99.8% Eff.
                     </span>
                   </div>
-
-                  <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 text-center">
-                    <span className="text-slate-400 block mb-1">Accuracy</span>
-                    <span className={`text-base font-bold ${comparisonMode === 'aura' ? 'text-cyan-300' : 'text-slate-300'}`}>
-                      {currentTab.comparison[comparisonMode].accuracy}
+                ) : (
+                  <div className="p-4 bg-slate-900 border border-slate-800 rounded-xl flex items-center justify-between text-xs font-mono text-slate-400">
+                    <div>
+                      <p className="font-bold text-slate-200">Discovery Cycle: 4.5 Years</p>
+                      <p className="text-[11px] text-slate-400">Manual Assays & Physical Library Screening</p>
+                    </div>
+                    <span className="px-3 py-1 bg-slate-800 text-slate-400 rounded-full font-bold">
+                      12.4% Eff.
                     </span>
                   </div>
-
-                  <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 text-center">
-                    <span className="text-slate-400 block mb-1">Est. Cost</span>
-                    <span className={`text-base font-bold ${comparisonMode === 'aura' ? 'text-indigo-300' : 'text-rose-400'}`}>
-                      {currentTab.comparison[comparisonMode].cost}
-                    </span>
-                  </div>
-                </div>
+                )}
               </div>
             </div>
           </motion.div>
         </AnimatePresence>
-
       </div>
     </section>
   );

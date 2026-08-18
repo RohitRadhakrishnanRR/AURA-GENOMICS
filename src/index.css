@@ -12,6 +12,11 @@
     --emerald-glow: #10B981;
   }
 
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
   body {
     background-color: #060914;
     color: #f8fafc;
