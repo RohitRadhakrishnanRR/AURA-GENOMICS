@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Dna, Cpu, Layers, Sparkles, CheckCircle2, Zap, ArrowRight, Binary, Image as ImageIcon } from 'lucide-react';
+import { Dna, Cpu, Layers, Sparkles, Zap, Binary, Image as ImageIcon } from 'lucide-react';
 
 export const Innovation: React.FC = () => {
   // Epigenomic Mapping set as the FIRST active tab by default
